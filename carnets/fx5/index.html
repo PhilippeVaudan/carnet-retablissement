@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FX5">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carnet FX5</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#EEF0F2;--sheet:#FFFFFF;--ink:#14161A;--muted:#5B6270;--line:#D3D7DE;--soft:#E3E6EB;
+  --accent:#D9661F;--accent-bg:#FCEBDF;--me:#8F5F00;--me-bg:#FBF1D9;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0B0C0E;--sheet:#17191D;--ink:#E9EBEF;--muted:#9BA2AE;--line:#2D3138;--soft:#23262C;
+  --accent:#F08A45;--accent-bg:#3A2213;--me:#E3AE3C;--me-bg:#33280F;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(64px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px);font-weight:700}
+h2{font-size:clamp(28px,5.5vw,36px);font-weight:700}
+h3{font-size:21px;font-weight:600}
+h4{font-family:var(--font-display);font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin:4px 0 0}
+p{margin:0;max-width:68ch}
+a{color:inherit}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.head{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.logo{flex:none;width:56px;height:56px;border-radius:13px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-body);font-weight:700;font-size:20px;letter-spacing:.02em}
+@media (prefers-color-scheme:dark){.logo{box-shadow:0 0 0 1px var(--line)}}
+.head .t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lead{color:var(--muted)}
+
+/* Sommaire en liste */
+.som{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:4px 0}
+.rub{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:2px 10px;padding:11px 14px;border-top:1px solid var(--soft);border-left:3px solid transparent;text-decoration:none;color:var(--ink)}
+.rub:first-child{border-top:0}
+.rub:hover{border-left-color:var(--accent)}
+.rub .n{font-family:var(--font-mono);font-size:13px;color:var(--muted);grid-row:1/span 2}
+.rub b{font-family:var(--font-display);font-size:21px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+.rub .d{grid-column:2;color:var(--muted);font-size:14px;line-height:1.35}
+.rub::after{content:"›";grid-column:3;grid-row:1/span 2;font-size:26px;line-height:1;color:var(--accent)}
+.count{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-left:6px;vertical-align:3px;font-weight:400}
+
+/* Rubriques */
+.panel{display:flex;flex-direction:column;gap:12px}
+.back{align-self:flex-start;font-family:var(--font-mono);font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 14px}
+.back:hover{color:var(--ink);border-color:var(--muted)}
+.phead{display:flex;flex-direction:column;gap:6px;padding:4px 2px}
+
+/* Fiches dépliables */
+details.card{background:var(--sheet);border:1px solid var(--line);border-radius:10px;min-width:0}
+details.card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";margin-left:auto;flex:none;font-family:var(--font-mono);font-size:22px;line-height:1;color:var(--accent)}
+details.card[open]>summary::after{content:"–"}
+details.card>summary h3{flex:1;min-width:0}
+.body{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px;max-width:76ch}
+.body ul,.body ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px}
+li::marker{color:var(--muted)}
+.path{font-family:var(--font-mono);font-size:14px;background:var(--soft);border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}
+.attn{background:var(--me-bg);border-left:3px solid var(--me);padding:10px 14px;font-size:15px}
+.attn b:first-child{color:var(--me)}
+.src{font-size:13px;color:var(--muted);border-top:1px solid var(--soft);padding-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--soft);font-weight:600}
+.acts{display:flex;justify-content:flex-end;padding:0 16px 14px}
+.mini{border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:6px 12px;font-size:14px;color:var(--muted)}
+.mini:hover{border-color:var(--muted);color:var(--ink)}
+.mini:disabled{opacity:.6}
+textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);resize:vertical;line-height:1.5}
+.foot{font-size:13px;color:var(--muted);text-align:center}
+.tosom{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none}
+
+@media screen{.panel:not(.on){display:none}.home:not(.on){display:none}}
+@media (max-width:480px){details.card>summary{padding:12px 14px}.body{padding:0 14px 14px}table{font-size:14px}}
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .home,.back,.acts,.tosom,.noprint,.panel.perso{display:none!important}
+  .panel{display:flex!important;break-before:page}
+  details.card{border:0}
+  details.card>summary::after{display:none}
+  details.card:not([open])>*:not(summary){display:block}
+  .attn,.path,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="home on" id="home">
+  <div class="head">
+    <div class="logo" aria-hidden="true">FX5</div>
+    <div class="t">
+      <span class="eyebrow">Sony ILME-FX5 · aide-mémoire</span>
+      <h1>Carnet FX5</h1>
+    </div>
+  </div>
+  <nav class="som" id="som" aria-label="Sommaire"></nav>
+  <p class="foot">D'après le Guide d'aide Sony ILME-FX5/FX5B en français. Les numéros de page renvoient à ce guide.</p>
+</section>
+
+<div id="panels">
+
+<!-- ===================== 1. PRISE EN MAIN ===================== -->
+<section class="panel" id="p-prise" data-t="Prise en main" data-d="Écrans, touches, raccourcis">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Prise en main</h2><p class="lead">Écrans, touches, raccourcis.</p></div>
+
+  <details class="card"><summary><h3>Les touches et les écrans</h3></summary><div class="body">
+    <table>
+      <tr><th style="width:30%">Touche</th><th>Effet</th></tr>
+      <tr><td>MENU</td><td>Appui court : menu simple. Appui long : menu complet.</td></tr>
+      <tr><td>HOME</td><td>Bascule entre le mode surveillance vidéo (image avec infos autour) et le mode d'affichage d'informations (écran d'accueil). Sur l'écran d'accueil, on modifie les réglages principaux en les touchant.</td></tr>
+      <tr><td>USER</td><td>Affiche ou masque les 6 raccourcis User 1 à User 6.</td></tr>
+      <tr><td>CLIPS</td><td>Liste des plans enregistrés. Appuyer à nouveau pour revenir à la prise de vue.</td></tr>
+      <tr><td>BACK</td><td>Revient au menu précédent. Les modifications non confirmées sont annulées.</td></tr>
+    </table>
+    <p class="src">Guide d'aide p. 34 et 45.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Où sont les touches personnalisables</h3></summary><div class="body">
+    <table>
+      <tr><th style="width:34%">Touche</th><th style="width:30%">Emplacement</th><th>Fonction d'usine</th></tr>
+      <tr><td>Touche 1</td><td>Avant, côté gauche</td><td>Iris</td></tr>
+      <tr><td>Touche 2</td><td>Dessus</td><td>Balance des blancs</td></tr>
+      <tr><td>Touche 3</td><td>Dessus</td><td>ISO/gain</td></tr>
+      <tr><td>Touche 4</td><td>Arrière</td><td>Fausse couleur</td></tr>
+      <tr><td>Touche 5</td><td>Arrière</td><td>Loupe de mise au point</td></tr>
+      <tr><td>Touche 6</td><td>Avant, près de la monture</td><td>Enregistrement</td></tr>
+      <tr><td>Touche de saisie</td><td>Avant, côté gauche</td><td>Appui complet : Arr. · Mi-course : AF ponctuel (AF-S)</td></tr>
+      <tr><td>Touche VF/LCD</td><td>Sur le viseur (vendu à part)</td><td>VF/LCD</td></tr>
+      <tr><td>Touche de maintien de la mise au point</td><td>Sur l'objectif (pas sur tous)</td><td>Verrouillage de la mise au point</td></tr>
+    </table>
+    <p>Pour changer une fonction : <span class="path">Menu complet › Projet › Bouton assignable</span></p>
+    <p class="src">Guide d'aide p. 30 à 36 (schémas des faces de la caméra) et p. 196.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Les 6 raccourcis USER</h3></summary><div class="body">
+    <p>La touche USER ouvre 6 cases tactiles. C'est ce qui remplace « Mon Menu » des Alpha.</p>
+    <p><span class="path">Menu complet › Projet › Bouton assignable › &lt;User 1&gt; à &lt;User 6&gt;</span></p>
+    <table>
+      <tr><th style="width:30%">Case</th><th>Fonction d'usine</th></tr>
+      <tr><td>User 1</td><td>Intensification (peaking)</td></tr>
+      <tr><td>User 2</td><td>Affichage (masquer ou afficher les infos à l'écran)</td></tr>
+      <tr><td>User 3</td><td>SteadyShot</td></tr>
+      <tr><td>User 4</td><td>Fonctionnement de la mise au point (AF / MF)</td></tr>
+      <tr><td>User 5</td><td>Sélection de fentes (carte A ou B)</td></tr>
+      <tr><td>User 6</td><td>Sig vidéo (forme d'onde, vecteurscope, histogramme)</td></tr>
+    </table>
+    <p>Fonctions utiles qu'on peut y mettre : <b>LUT marche/arrêt › Écran LCD/viseur</b>, <b>Formatage du support (A)</b>, <b>Formatage du support (B)</b>.</p>
+    <p class="src">Guide d'aide p. 61 et 196.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Masquer les infos à l'écran</h3></summary><div class="body">
+    <p>En mode surveillance vidéo, les infos s'affichent autour de l'image.</p>
+    <ul>
+      <li>Tout masquer ou tout afficher : la fonction <b>Affichage</b> (case User 2 d'usine).</li>
+      <li>Choisir élément par élément : <span class="path">Menu complet › Surveillance › Affich. marche/arrêt</span></li>
+    </ul>
+    <p class="src">Guide d'aide p. 47 et 196.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
+<!-- ===================== 2. IMAGE ===================== -->
+<section class="panel" id="p-image" data-t="Image" data-d="Log ou Custom, looks, LUT, détails, ISO">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Image</h2><p class="lead">Log ou Custom, looks, LUT, détails, ISO.</p></div>
+
+  <details class="card"><summary><h3>Log ou Custom : le mode de prise de vue</h3></summary><div class="body">
+    <p><span class="path">Menu complet › Projet › Réglage de base › Mode prise de v.</span></p>
+    <ul>
+      <li><b>[Personn.]</b> (Custom) : image finie en caméra (S-Cinetone, ITU709, 709tone…). Norme choisie dans <b>Affichage cible</b> : SDR (BT.709) ou HDR (HLG).</li>
+      <li><b>[ISO flexible] / [Cine EI rapide] / [Cine EI]</b> : modes Log, toujours en S-Log3.</li>
+    </ul>
+    <p>En Log, la gamme de couleurs se choisit dans <span class="path">Projet › Réglag. Cine EI/ISO flexible › Espace colorimétr. d'entrée</span> : <b>S-Gamut3.Cine/SLog3</b> (plus facile à étalonner) ou <b>S-Gamut3/SLog3</b> (plus large).</p>
+    <p>Il n'y a pas de menu « Picture Profile » comme sur les Alpha.</p>
+    <p class="src">Guide d'aide p. 85.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Choisir un look en mode Custom</h3></summary><div class="body">
+    <p>Le plus rapide : sur l'écran de prise de vue, appuyer sur la molette multifonction, choisir l'icône Fichier de scène, puis le look.</p>
+    <p>Par le menu : <span class="path">Menu complet › Peinture/Look › Fichier de scène › Rappel. m. intern.</span></p>
+    <table>
+      <tr><th style="width:34%">Fichier de scène</th><th>SDR (BT.709)</th><th>HDR (HLG)</th></tr>
+      <tr><td>1</td><td>S-Cinetone</td><td>HLG Live</td></tr>
+      <tr><td>2</td><td>ITU709</td><td>HLG Natural</td></tr>
+      <tr><td>3</td><td>709tone</td><td>–</td></tr>
+      <tr><td>4 à 16</td><td>libres</td><td>libres</td></tr>
+    </table>
+    <p class="src">Guide d'aide p. 219.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Voir une image normale en filmant en S-Log3</h3></summary><div class="body">
+    <p>On enregistre en S-Log3, mais on applique un LUT à l'écran pour juger le cadre, l'exposition et le point.</p>
+    <ol>
+      <li>Choisir le LUT : <span class="path">Menu complet › Peinture/Look › Look de base › Sélectionner</span> · LUT prévus : <b>s709</b>, <b>709(800%)</b>, <b>S-Log3</b>.</li>
+      <li>L'activer sur l'écran : <span class="path">Prise de vue › LUT marche/arrêt › Écran LCD/viseur › LUT marche</span></li>
+    </ol>
+    <p>Il y a un réglage séparé pour la sortie <b>HDMI</b> et pour <b>Proxy/Remote Live View</b>. Les trois peuvent aller sur une touche ou une case USER.</p>
+    <p>Repère à l'écran : « Look » au-dessus du moniteur de signal quand un LUT est appliqué, « SG3C/SLog3 » quand il ne l'est pas.</p>
+    <p>En mode Log, l'assistance à l'affichage gamma n'est pas disponible : c'est le LUT qui fait ce travail.</p>
+    <p class="src">Guide d'aide p. 207, 230 et 231.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Régler les détails (netteté)</h3></summary><div class="body">
+    <p><span class="path">Menu complet › Peinture/Look › Détails</span></p>
+    <ul>
+      <li><b>Niveau</b> : de −7 à +7 (±0 d'usine). On le baisse pour moins de détails.</li>
+      <li><b>Réglage</b> : Arr. coupe l'accentuation.</li>
+      <li><b>Réglage manuel</b> : rapport H/V, balance B/W, limite, rendu net, détail trop éclairé.</li>
+    </ul>
+    <p><b>Uniquement en mode Custom.</b> En S-Log3 (ISO flexible, Cine EI), on ne peut pas régler les détails dans la caméra : la netteté se gère dans DaVinci.</p>
+    <div class="attn"><b>⚠ Point d'attention</b> · Le guide ne dit pas quel niveau de détail la caméra applique en Log. À vérifier avec un plan test regardé à 100 % dans DaVinci.</div>
+    <p class="src">Guide d'aide p. 305.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Mode imageur : 5K, 4.5K, 16:9, 17:9</h3></summary><div class="body">
+    <p><span class="path">Projet › Mode imageur</span> (ne se change pas pendant l'enregistrement)</p>
+    <table>
+      <tr><th style="width:36%">Mode imageur</th><th>Pixels lus sur le capteur</th></tr>
+      <tr><td>FF 5K 3:2 (Open Gate)</td><td>4992 × 3328</td></tr>
+      <tr><td>FF 5K 16:9</td><td>4992 × 2808</td></tr>
+      <tr><td>FF 5K 17:9</td><td>4992 × 2632</td></tr>
+      <tr><td>FFc 4.5K 16:9</td><td>4552 × 2560</td></tr>
+      <tr><td>FFc 4.5K 17:9</td><td>4552 × 2400</td></tr>
+      <tr><td>FFc 3.8K 16:9</td><td>3840 × 2160</td></tr>
+      <tr><td>S35 3.2K 16:9</td><td>3264 × 1836</td></tr>
+    </table>
+    <ul>
+      <li><b>16:9</b> : enregistré en 3840 × 2160 ou 1920 × 1080. <b>17:9</b> : format cinéma, 4096 × 2160, seulement en XAVC S-I.</li>
+      <li>Le fichier reste en 3840 × 2160 en 5K comme en 4.5K : la caméra lit plus de pixels puis réduit l'image.</li>
+      <li>FF 5K 16:9 : jusqu'à 120 i/s, mais 60 i/s quand le double gain est activé. FFc 4.5K 16:9 : 120 i/s dans tous les cas.</li>
+      <li>S35 3.2K : jusqu'à 240 i/s, en 1920 × 1080 seulement.</li>
+      <li>FF 5K 3:2 (Open Gate) : seulement en X-OCN (RAW).</li>
+    </ul>
+    <div class="attn"><b>⚠ Point d'attention</b> · Recadrage calculé à partir des tailles du guide : environ 1,1× en FFc 4.5K et 1,5× en S35. Pour le travail courant, FF 5K 16:9 en 3840 × 2160 ; FFc 4.5K quand il faut 120 i/s avec le double gain.</div>
+    <p class="src">Guide d'aide p. 79 à 82 et 87.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Les trois ISO de base</h3></summary><div class="body">
+    <p>En Log (ISO flexible, Cine EI) : <span class="path">Prise de vue › ISO/gain › Base ISO</span> · ISO 800, ISO 800 (double gain), ISO 4000 ou ISO 12800.</p>
+    <p>En Custom : <span class="path">Prise de vue › ISO/gain › Sensibilité de base</span> · Faible, Faible (double gain), Moyen ou Élevée.</p>
+    <p>Lumière normale : ISO 800 ou Faible. Faible lumière : ISO 12800 ou Élevée. En Cine EI rapide, la base suit l'indice d'exposition choisi.</p>
+    <p class="src">Guide d'aide p. 169.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
+<!-- ===================== 3. MISE AU POINT ===================== -->
+<section class="panel" id="p-focus" data-t="Mise au point" data-d="Zones, AF ponctuel, blocage du point">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Mise au point</h2><p class="lead">Zones, AF ponctuel, blocage du point.</p></div>
+
+  <details class="card"><summary><h3>Zone de mise au point</h3></summary><div class="body">
+    <p><span class="path">Menu complet › Prise de vue › Mise au point › Zone de mise au point</span></p>
+    <ul>
+      <li><b>Large</b> : la caméra cherche dans une grande partie de l'image. Aucun cadre.</li>
+      <li><b>Zone</b> : la caméra cherche dans la zone placée avec le sélecteur multiple.</li>
+      <li><b>Spot flexible</b> : point sur un endroit précis, placé avec le sélecteur multiple ou au toucher.</li>
+    </ul>
+    <p>Maintenir le sélecteur multiple enfoncé ramène le cadre au centre.</p>
+    <p class="src">Guide d'aide p. 154.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Faire le point puis le garder</h3></summary><div class="body">
+    <ul>
+      <li><b>Mi-course sur la touche de saisie</b> : AF ponctuel (AF-S). On vise, on appuie à moitié, le point reste quand on relâche. Réglage d'usine.</li>
+      <li><b>Touche de maintien de la mise au point</b> (sur l'objectif) : verrouille le point tant qu'on la garde enfoncée. Réglage d'usine.</li>
+      <li><b>AF pression/MF press.</b> : fonction à attribuer à une touche libre si l'objectif n'a pas de bouton.</li>
+    </ul>
+    <p>Réglages : <span class="path">Projet › Bouton assignable › Bouton de capture d'image / Bouton capture(mi-course)</span></p>
+    <p class="src">Guide d'aide p. 151 et 196.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
+<!-- ===================== 4. BALANCE DES BLANCS ===================== -->
+<section class="panel" id="p-wb" data-t="Balance des blancs" data-d="Kelvin, mémoires A à H, mesure sur carte">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Balance des blancs</h2><p class="lead">Kelvin, mémoires A à H, mesure sur carte.</p></div>
+
+  <details class="card"><summary><h3>Le vocabulaire Sony cinéma</h3></summary><div class="body">
+    <ul>
+      <li><b>ATW</b> : balance automatique qui suit la lumière en continu.</li>
+      <li><b>AWB</b> : mesure faite une fois, sur un blanc. C'est la « balance manuelle ».</li>
+      <li><b>W:A à W:H</b> : 8 mémoires pour garder des réglages.</li>
+    </ul>
+    <p>Appui court sur la touche 2 : réglage des Kelvin. Appui long : menu direct (mémoires, AWB, préréglages).</p>
+    <p class="src">Guide d'aide p. 174 et 175.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Faire une balance des blancs sur carte</h3></summary><div class="body">
+    <ol>
+      <li>ATW sur Arr. : <span class="path">Prise de vue › Balance des blancs › ATW › Arr.</span></li>
+      <li>Appui long sur la touche 2, choisir une mémoire (W:A à W:H).</li>
+      <li>Cadrer une carte ou une feuille blanche qui reçoit la même lumière que le sujet. Elle doit remplir l'écran, ou au moins tout le centre. Elle peut être floue.</li>
+      <li>Régler le diaphragme pour que le blanc soit bien exposé.</li>
+      <li>Appui long sur la touche 2, choisir <b>AWB</b>. Le résultat est gardé dans la mémoire.</li>
+    </ol>
+    <p>Il n'y a pas de petit carré de visée comme sur les Alpha. En cas d'échec, un message s'affiche environ trois secondes.</p>
+    <div class="attn"><b>⚠ Point d'attention</b> · Avec un zoom, la personne tient la carte devant son visage, on zoome dessus, on mesure, puis on dézoome. Avec une focale fixe, prendre une carte plus grande (A4).</div>
+    <p class="src">Guide d'aide p. 175.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Régler les Kelvin à la main</h3></summary><div class="body">
+    <ul>
+      <li>Appui court sur la touche 2, puis molette multifonction : par pas de 20 K, de 2000 K à 5600 K, puis par pas plus grands au-delà.</li>
+      <li>Préréglages du menu direct : en Custom 3200 K, 4300 K, 5600 K, 6300 K · en Log 3200 K, 4300 K, 5500 K.</li>
+      <li>Teinte : <span class="path">Prise de vue › Balance des blancs › Teinte</span></li>
+    </ul>
+    <p class="src">Guide d'aide p. 175.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
+<!-- ===================== 5. EXPOSITION ===================== -->
+<section class="panel" id="p-expo" data-t="Exposition" data-d="Forme d'onde, zébras, fausse couleur">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Exposition</h2><p class="lead">Forme d'onde, zébras, fausse couleur.</p></div>
+
+  <details class="card"><summary><h3>Forme d'onde et lignes orange</h3></summary><div class="body">
+    <p>Choisir forme d'onde, vecteurscope ou histogramme : <span class="path">Surveillance › Affich. marche/arrêt › Sig vidéo</span> (ou la case User 6).</p>
+    <p>La ligne orange indique le niveau réglé pour les zébras.</p>
+    <p>Niveaux : <span class="path">Surveillance › Zebra</span> · Zebra1 à 70 % et Zebra2 à 100 % d'usine.</p>
+    <p>Sans LUT sur l'écran (« SG3C/SLog3 » affiché), la forme d'onde mesure le signal S-Log3.</p>
+    <div class="attn"><b>⚠ Point d'attention</b> · Le guide parle d'une ligne orange ; les deux lignes visibles correspondent sans doute aux deux niveaux de zébra. En S-Log3, les hautes lumières plafonnent sous les 100 % : la ligne du haut sert peu.</div>
+    <p class="src">Guide d'aide p. 207 et 317.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Fausse couleur</h3></summary><div class="body">
+    <p>Sur la touche 4 d'usine, ou <span class="path">Technique › Assistance exposition › Fausse couleur</span>.</p>
+    <p>Elle colore toujours les niveaux du signal S-Log3, comme si le LUT était coupé, quel que soit le réglage du LUT.</p>
+    <p>L'échelle des couleurs ne s'affiche pas en mode d'affichage d'informations.</p>
+    <p class="src">Guide d'aide p. 196, 204 et 205.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
+<!-- ===================== 6. CARTES ET LECTURE ===================== -->
+<section class="panel" id="p-cartes" data-t="Cartes et lecture" data-d="Formater, revoir ses plans">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Cartes et lecture</h2><p class="lead">Formater, revoir ses plans.</p></div>
+
+  <details class="card"><summary><h3>Formater une carte</h3></summary><div class="body">
+    <p><span class="path">Menu complet › TC/Support › Formater le support (en bas de la liste) › Support(A) ou Support(B)</span></p>
+    <ul>
+      <li><b>Formatage rapide</b> : efface les informations de gestion. Usage courant.</li>
+      <li><b>Formatage complet</b> : initialise toute la carte. Carte neuve ou carte qui pose problème.</li>
+    </ul>
+    <p>Aussi dans le menu simple (appui court sur MENU), catégorie TC/Support. Raccourci possible : « Formatage du support (A) » sur une case USER.</p>
+    <p>Si l'option manque ou est grisée : la carte n'est pas reconnue. Logements A et B : CFexpress Type A ou SD.</p>
+    <p class="src">Guide d'aide p. 30, 63, 134 et 311.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Revoir un plan</h3></summary><div class="body">
+    <p>Touche CLIPS, choisir le plan.</p>
+    <table>
+      <tr><th style="width:44%">Geste</th><th>Effet</th></tr>
+      <tr><td>Centre du sélecteur, ou toucher l'image</td><td>Pause / reprise</td></tr>
+      <tr><td>Gauche / droite du sélecteur, ou glisser l'image</td><td>Début du plan, plan précédent / suivant</td></tr>
+      <tr><td>Maintenir gauche / droite</td><td>Retour / avance rapide, lecture normale au relâchement</td></tr>
+      <tr><td>BACK</td><td>Arrête la lecture</td></tr>
+    </table>
+    <p>Boutons tactiles [F Rev] [F Fwd] [Prev] [Next] : passer d'abord en mode d'affichage d'informations (HOME), puis CLIPS. Il n'y a pas de barre de navigation dans le plan.</p>
+    <p>Seuls les plans du format d'enregistrement actuellement choisi peuvent être lus.</p>
+    <p class="src">Guide d'aide p. 263 à 267.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
+<!-- ===================== 7. ALIMENTATION ET CONNEXIONS ===================== -->
+<section class="panel" id="p-alim" data-t="Alimentation et connexions" data-d="USB-C, batterie V-mount, Monitor &amp; Control">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Alimentation et connexions</h2><p class="lead">USB-C, batterie V-mount, Monitor &amp; Control.</p></div>
+
+  <details class="card"><summary><h3>Alimenter la caméra en USB-C</h3></summary><div class="body">
+    <ul>
+      <li>Câble USB-C vers USB-C d'au moins <b>27 W</b>, source USB PD d'au moins <b>27 W (9 V, 3 A)</b>.</li>
+      <li>Une batterie chargée doit rester dans la caméra : la retirer éteint la caméra.</li>
+      <li>Brancher et débrancher le câble caméra éteinte.</li>
+      <li>Port : <span class="path">Technique › Réglages alimentation › Alimentation USB › Auto / PORT1 / PORT2</span></li>
+      <li>Icône d'alimentation USB à côté de l'indicateur de batterie quand ça marche.</li>
+      <li>La batterie ne se recharge pas pendant l'utilisation, et peut fournir un appoint.</li>
+      <li>La durée d'enregistrement continu peut être plus courte (chaleur). La zone du connecteur peut chauffer.</li>
+    </ul>
+    <p><b>Piège</b> : pas d'alimentation sur un port réglé sur Partage connex. USB ou Code temporel USB · <span class="path">Technique › USB › Mode connex USB(PORT1) / (PORT2)</span></p>
+    <p>Le port USB-C de la poignée XLR sert seulement à mettre à jour son firmware.</p>
+    <p class="src">Guide d'aide p. 73.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Monitor &amp; Control</h3></summary><div class="body">
+    <ul>
+      <li><b>Couplage Bluetooth (Wi-Fi)</b> : la caméra devient point d'accès, pour un seul téléphone.</li>
+      <li><b>Wi-Fi Direct</b> : même principe, un seul téléphone.</li>
+      <li><b>Routeur Wi-Fi ou LAN filaire</b> : plusieurs appareils possibles.</li>
+      <li><b>Partage de connexion USB</b> : réglé sur le port 1, ce port n'alimente plus la caméra.</li>
+    </ul>
+    <p>Lecture des plans à distance dans l'application : Menu › Monitoring › Playback (pas proposé sur toutes les caméras).</p>
+    <p class="src">Guide d'aide p. 237 et 243 · Guide d'aide de l'application Monitor &amp; Control, « Playing a Clip Using the Monitoring Screen ».</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Arrêt automatique</h3></summary><div class="body">
+    <p>Délai avant extinction : <span class="path">Technique › Réglages alimentation › Économie d'énergie</span></p>
+    <p>Pas d'extinction pendant l'enregistrement, la lecture, la diffusion, un transfert ou un formatage.</p>
+    <p class="src">Guide d'aide p. 84.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
+<!-- ===================== 8. MA CONFIGURATION ===================== -->
+<section class="panel perso" id="p-config" data-t="Ma configuration" data-d="Mes réglages et mes notes" data-perso="1">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Ma configuration</h2><p class="lead">Mes réglages et mes notes. Rien n'apparaît à l'impression.</p></div>
+
+  <details class="card" open><summary><h3>Réglés le 3 décembre 2026</h3></summary><div class="body">
+    <ul>
+      <li>Mode de prise de vue : ISO flexible (S-Log3)</li>
+      <li>Look de base pour le LUT : s709 · LUT marche/arrêt Écran LCD/viseur sur une case USER</li>
+      <li>Alimentation USB : Auto</li>
+      <li>Zone de mise au point : Spot flexible</li>
+      <li>Balance des blancs : mesure AWB en mémoire W:A</li>
+      <li>Touche 6 : à changer (encore sur Enregistrement)</li>
+    </ul>
+  </div></details>
+
+  <details class="card" open><summary><h3>Mes notes</h3></summary><div class="body">
+    <textarea class="notes" id="notes" placeholder="Écrire ici. Enregistré sur cet appareil seulement."></textarea>
+  </div></details>
+</section>
+
+</div>
+</div>
+<a class="tosom noprint" href="#" id="tosom" hidden>‹ Sommaire</a>
+
+<script>
+(function(){
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  document.getElementById('som').innerHTML=panels.map(function(p,i){
+    var n=p.querySelectorAll('details.card').length, perso=p.dataset.perso;
+    return '<a class="rub" href="#'+p.id.slice(2)+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(p.dataset.t)+(perso?'':'<span class="count">'+n+' fiche'+(n>1?'s':'')+'</span>')+'</b><span class="d">'+esc(p.dataset.d)+'</span></a>';
+  }).join('');
+  function route(){
+    var id=location.hash.slice(1), p=id&&document.getElementById('p-'+id);
+    document.getElementById('home').classList.toggle('on',!p);
+    panels.forEach(function(x){x.classList.toggle('on',x===p)});
+    document.getElementById('tosom').hidden=!p;
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route); route();
+
+  /* notes perso, sur l'appareil */
+  var K='vaudan-fx5-notes', ta=document.getElementById('notes');
+  try{ta.value=localStorage.getItem(K)||''}catch(_){}
+  ta.addEventListener('input',function(){try{localStorage.setItem(K,ta.value)}catch(_){}});
+
+  /* ----- Imprimer en PDF : une fiche, format A4 portrait ----- */
+  var libs=null;
+  var LIGHT={'--paper':'#EEF0F2','--sheet':'#FFFFFF','--ink':'#14161A','--muted':'#5B6270','--line':'#D3D7DE','--soft':'#E3E6EB','--accent':'#D9661F','--accent-bg':'#FCEBDF','--me':'#8F5F00','--me-bg':'#FBF1D9'};
+  function loadScript(src){return new Promise(function(res,rej){var t=document.createElement('script');t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)})}
+  function loadLibs(){
+    if(!libs)libs=Promise.all([loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(function(e){libs=null;throw e});
+    return libs;
+  }
+  function slug(t){return (t||'fiche').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'fiche'}
+  function flash(b,txt){b.textContent=txt;setTimeout(function(){b.textContent='Imprimer en PDF';b.disabled=false},2200)}
+  async function save(blob,filename){
+    var f=null;try{f=new File([blob],filename,{type:'application/pdf'})}catch(_){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      try{await navigator.share({files:[f],title:filename});return 'ok'}catch(err){if(err&&err.name==='AbortError')return 'declined'}
+    }
+    var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
+    return 'ok';
+  }
+  async function render(card){
+    var W=760,pw=210,ph=297,m=14,iw=pw-2*m,ih=ph-2*m-6;
+    var host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-10000px;top:0;width:'+W+'px;padding:8px;background:#FFFFFF;color:#14161A;color-scheme:light;font-size:15px';
+    Object.keys(LIGHT).forEach(function(k){host.style.setProperty(k,LIGHT[k])});
+    var h=document.createElement('h3');h.textContent=card.querySelector('summary h3').textContent;h.style.cssText='font-size:26px;margin:0 0 12px';
+    var body=card.querySelector('.body').cloneNode(true);body.style.padding='0';body.style.maxWidth='none';
+    host.appendChild(h);host.appendChild(body);document.body.appendChild(host);
+    try{await document.fonts.ready}catch(_){}
+    var canvas;
+    try{canvas=await window.html2canvas(host,{scale:2,backgroundColor:'#FFFFFF',logging:false})}finally{host.remove()}
+    var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    var pxPerMm=canvas.width/iw,pageH=Math.floor(ih*pxPerMm);
+    if(canvas.height<=pageH*1.25){ /* une fiche un peu longue est réduite pour tenir sur une page */
+      var f=Math.min(1,pageH/canvas.height),w=iw*f;
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',(pw-w)/2,m,w,canvas.height/pxPerMm*f);
+    }else{
+      for(var y=0,first=true;y<canvas.height;y+=pageH){
+        var hh=Math.min(pageH,canvas.height-y),c=document.createElement('canvas');c.width=canvas.width;c.height=hh;
+        c.getContext('2d').drawImage(canvas,0,y,canvas.width,hh,0,0,canvas.width,hh);
+        if(!first)pdf.addPage();first=false;
+        pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',m,m,iw,hh/pxPerMm);
+      }
+    }
+    var n=pdf.getNumberOfPages();
+    for(var p=1;p<=n;p++){pdf.setPage(p);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(91,98,112);pdf.text('Carnet FX5 · Philippe Vaudan · d’après le Guide d’aide Sony ILME-FX5',m,ph-7);if(n>1)pdf.text(p+' / '+n,pw-m,ph-7,{align:'right'})}
+    return {blob:pdf.output('blob'),name:'fx5-'+slug(h.textContent)+'.pdf'};
+  }
+  document.addEventListener('click',async function(e){
+    var b=e.target.closest('.pdf');if(!b)return;
+    var card=b.closest('details.card');
+    b.disabled=true;b.textContent='…';
+    try{await loadLibs();var r=await render(card);var s=await save(r.blob,r.name);flash(b,s==='declined'?'Annulé':'Enregistré')}
+    catch(err){flash(b,'Échec (connexion ?)')}
+  });
+})();
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

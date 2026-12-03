@@ -40,5 +40,6 @@ Chaque sous-dossier est un carnet installable à part, avec son icône et son no
 - `addictions/` : Formation addictions en entreprise
 - `grea/` : Formation GREA
 - `1995/` : 1995 — carnet de film
+- `fx5/` : Carnet FX5 (aide-mémoire Sony FX5)
 
 Pour installer : ouvrir l'adresse dans Safari → Partager → « Sur l'écran d'accueil ».
