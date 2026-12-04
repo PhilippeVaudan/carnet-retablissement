@@ -216,6 +216,23 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
     <p>IRIS ne marche qu'avec un objectif à diaphragme électronique (bague de diaphragme sur A s'il y en a une). Niveau d'entrée audio règle les canaux CH1 à CH4 en groupe, seulement ceux dont le contrôle de niveau est sur Manuel.</p>
     <p class="src">Guide d'aide p. 30, 34, 36, 192 et 301.</p>
   </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Enregistrer ses réglages (fichier All)</h3></summary><div class="body">
+    <p>Un fichier All garde les réglages de tous les menus, sur une carte dans la <b>fente B</b> uniquement. Jusqu'à 64 fichiers par carte.</p>
+    <ol>
+      <li>Nommer : <span class="path">Projet › Tous les fichiers › ID fichier</span></li>
+      <li>Enregistrer : <span class="path">Projet › Tous les fichiers › Sauvegard. sur support(B) › Exécut.</span>, choisir une ligne [Aucun fichier], confirmer.</li>
+      <li>Recharger : <span class="path">Projet › Tous les fichiers › Charger à p. du support(B)</span>, choisir le fichier, [Exécut.]. La caméra redémarre.</li>
+    </ol>
+    <ul>
+      <li>Choisir une ligne qui porte déjà un nom écrase ce fichier.</li>
+      <li>Pas de fonction pour supprimer un fichier All dans la caméra : écraser, effacer depuis l'ordinateur, ou formater la carte B.</li>
+      <li>Charger les données réseau sur Arr. (d'usine) : les réglages du menu Réseau ne sont pas chargés.</li>
+      <li>Tous les fichiers ne peut pas aller dans les raccourcis USER.</li>
+    </ul>
+    <div class="attn"><b>⚠ Point d'attention</b> · Copier aussi les fichiers sur l'ordinateur, pour ne pas les perdre en formatant la carte.</div>
+    <p class="src">Guide d'aide p. 301 et 370.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
 </section>
 
 <!-- ===================== 2. IMAGE ===================== -->
@@ -565,6 +582,30 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
     <p>Pas d'extinction pendant l'enregistrement, la lecture, la diffusion, un transfert ou un formatage.</p>
     <p class="src">Guide d'aide p. 84.</p>
   </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Ventilateur</h3></summary><div class="body">
+    <p><span class="path">Technique › Contrôle ventilateur › Réglage</span></p>
+    <ul>
+      <li><b>Auto</b> (d'usine) : vitesse adaptée à la température.</li>
+      <li><b>Minimum</b> : ventilateur au plus bas.</li>
+      <li><b>Arr. l. enr.</b> : arrêt pendant l'enregistrement. Il se remet en marche si la température interne dépasse un certain seuil.</li>
+    </ul>
+    <p>Contrôle ventilateur peut aller sur une touche ou une case USER.</p>
+    <p>Constaté à l'essai : en Arr. l. enr., le ventilateur souffle très fort hors enregistrement, sans doute pour refroidir au maximum entre les prises. En Auto et en Minimum, peu de différence au repos.</p>
+    <div class="attn"><b>⚠ Point d'attention</b> · Arr. l. enr. pour les prises avec le micro de la caméra. Surveiller la température sur les longues prises en 4K, surtout avec l'alimentation USB, qui fait déjà chauffer davantage.</div>
+    <p class="src">Guide d'aide p. 73 et 330.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Écran externe en HDMI</h3></summary><div class="body">
+    <ul>
+      <li><b>Image propre, sans menus ni infos</b> : <span class="path">Surveillance › Affich. de sortie › HDMI › Arr.</span> (d'usine). Fonction attribuable : <b>Affichage de sortie HDMI</b>.</li>
+      <li><b>Signal Log ou avec LUT</b> : <span class="path">Prise de vue › LUT marche/arrêt › HDMI</span>. Repère à l'écran : « HDMI s709 » (LUT appliqué) ou « HDMI LOG ».</li>
+      <li>Les outils de l'écran externe (forme d'onde, fausse couleur) mesurent ce qu'il reçoit : avec le LUT HDMI, l'image s709 ; sans, le S-Log3.</li>
+      <li><b>Contrôle par USB</b> : <span class="path">Technique › USB › Mode connex USB(PORT1/2) › Télécommande USB</span>. Un seul port à la fois, câble branché avant l'enregistrement, pas de Monitor &amp; Control en même temps, pas de hub.</li>
+    </ul>
+    <p>Atomos Shinobi II : pas de contrôle caméra ni de touch to focus avec la FX5 (testé en décembre 2026). Port USB sur Arr. dans ce cas.</p>
+    <p class="src">Guide d'aide p. 230, 299, 312 et 378.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
 </section>
 
 <!-- ===================== 8. MA CONFIGURATION ===================== -->
@@ -583,6 +624,9 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
       <li>Vitesse de transition AF sur une touche (prévu)</li>
       <li>Loupe à garder ou non : à voir après quelques tournages</li>
       <li>Filtres de réduction de bruit : coupés, nettoyage au montage</li>
+      <li>Fichier All « BASE 25P » enregistré sur la carte B</li>
+      <li>Ventilateur : Auto pour l'instant</li>
+      <li>Shinobi II : LUT HDMI coupé, image sans infos</li>
     </ul>
   </div></details>
 
