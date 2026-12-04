@@ -147,6 +147,7 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
       <tr><td>Touche 5</td><td>Arrière</td><td>Loupe de mise au point</td></tr>
       <tr><td>Touche 6</td><td>Avant, près de la monture</td><td>Enregistrement</td></tr>
       <tr><td>Touche de saisie</td><td>Avant, côté gauche</td><td>Appui complet : Arr. · Mi-course : AF ponctuel (AF-S)</td></tr>
+      <tr><td>Molette personnalisable (« Sélecteur assign. »)</td><td>Avant, côté gauche</td><td>IRIS</td></tr>
       <tr><td>Touche VF/LCD</td><td>Sur le viseur (vendu à part)</td><td>VF/LCD</td></tr>
       <tr><td>Touche de maintien de la mise au point</td><td>Sur l'objectif (pas sur tous)</td><td>Verrouillage de la mise au point</td></tr>
     </table>
@@ -188,6 +189,18 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
     <p>Utile quand plusieurs prises s'enchaînent dans un seul plan : un repère au début de chaque bonne prise.</p>
     <div class="attn"><b>⚠ Point d'attention</b> · Le guide ne dit pas si DaVinci lit ces repères à l'import. À tester.</div>
     <p class="src">Guide d'aide p. 299.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Molette avant, molette arrière, joystick</h3></summary><div class="body">
+    <table>
+      <tr><th style="width:30%">Commande</th><th style="width:22%">Où</th><th>Rôle</th></tr>
+      <tr><td>Molette personnalisable (« Sélecteur assign. » dans le menu)</td><td>Avant, côté gauche</td><td>On la tourne. D'usine : IRIS. Au choix : Arr., ISO/gain/indice expo., IRIS, Niv. exposition autom., Niveau d'entrée audio, Sélecteur multifonct.</td></tr>
+      <tr><td>Molette multifonction</td><td>Arrière</td><td>Tourner : monter ou descendre dans les menus. Appuyer : valider, ou ouvrir le menu direct sur l'image. Hors menu, peut recevoir une fonction (d'usine : ISO/gain/indice expo.).</td></tr>
+      <tr><td>Sélecteur multiple (joystick)</td><td>Dessus</td><td>8 directions et appui. Déplace le cadre de mise au point, navigue dans les menus et la lecture.</td></tr>
+    </table>
+    <p>Réglages : <span class="path">Projet › Sélecteur assign.</span> et <span class="path">Projet › Sélecteur multifonct.</span></p>
+    <p>IRIS ne marche qu'avec un objectif à diaphragme électronique (bague de diaphragme sur A s'il y en a une). Niveau d'entrée audio règle les canaux CH1 à CH4 en groupe, seulement ceux dont le contrôle de niveau est sur Manuel.</p>
+    <p class="src">Guide d'aide p. 30, 34, 36, 192 et 301.</p>
   </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
 </section>
 
@@ -271,6 +284,7 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
     <p>En Log (ISO flexible, Cine EI) : <span class="path">Prise de vue › ISO/gain › Base ISO</span> · ISO 800, ISO 800 (double gain), ISO 4000 ou ISO 12800.</p>
     <p>En Custom : <span class="path">Prise de vue › ISO/gain › Sensibilité de base</span> · Faible, Faible (double gain), Moyen ou Élevée.</p>
     <p>Lumière normale : ISO 800 ou Faible. Faible lumière : ISO 12800 ou Élevée. En Cine EI rapide, la base suit l'indice d'exposition choisi.</p>
+    <p><b>ISO ou gain</b> : même réglage, deux unités. En Custom, <span class="path">Prise de vue › ISO/gain › Mode</span> : ISO ou dB (+6 dB ≈ un diaphragme). En Log, toujours en ISO. Rien à voir avec le niveau des micros.</p>
     <p>Les valeurs montent par pas de 1/3 de diaphragme (par exemple 4000, 5000, 6400, 8000, 10000). Il n'y a pas de pas plus fin : pour affiner, jouer sur le diaphragme ou le filtre ND.</p>
     <p class="src">Guide d'aide p. 169 et 346.</p>
   </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
@@ -303,7 +317,9 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
       <li><b>Spot flexible</b> : point sur un endroit précis, placé avec le sélecteur multiple ou au toucher.</li>
     </ul>
     <p>Maintenir le sélecteur multiple enfoncé ramène le cadre au centre.</p>
-    <p class="src">Guide d'aide p. 154.</p>
+    <p>« Zone de mise au point » ne peut pas aller sur une touche. Fonction voisine : <b>Réglage mise au point</b>. Appui court puis joystick : déplacer le cadre (appui sur le joystick : retour au centre). Appui long : changer la taille de la zone. Nouvel appui court : retour à l'écran normal.</p>
+    <div class="attn"><b>⚠ Point d'attention</b> · Large : une personne seule avec la reconnaissance des visages. Zone : plusieurs personnes, placée sur celle qui parle. Spot flexible : objets, détails, mise au point précise sur trépied.</div>
+    <p class="src">Guide d'aide p. 154 et 155.</p>
   </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
 
   <details class="card"><summary><h3>Faire le point puis le garder</h3></summary><div class="body">
@@ -335,9 +351,33 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
       <tr><td>Vitesse de transition AF</td><td><b>Comment</b> le point passe d'un sujet à l'autre : en glissant ou d'un coup</td><td>1 (lente) à 7 (rapide)</td></tr>
       <tr><td>Sensibilité de changement de sujet AF</td><td><b>Si</b> la caméra change de sujet quand quelque chose passe devant</td><td>1 (verrouillé) à 5 (réactif)</td></tr>
     </table>
+    <p>Réglages d'usine : vitesse 5, sensibilité 5 (réactif).</p>
     <p>Fonction <b>Vitesse/sensibilité AF</b> sur une touche : chaque appui affiche l'un puis l'autre réglage. Les deux réglages peuvent aussi aller sur les cases USER.</p>
-    <div class="attn"><b>⚠ Point d'attention</b> · Points de départ à tester. Interview : vitesse 3 ou 4, sensibilité 1 ou 2. Reportage ou skate : vitesse 5 à 7, sensibilité 3 à 5.</div>
+    <div class="attn"><b>⚠ Point d'attention</b> · Points de départ à tester. Interview : vitesse 3 ou 4, sensibilité 1 ou 2, avec « uniquement humain » et zone Large (Zone s'il y a plusieurs personnes). « Uniquement humain » évite que le point parte sur le décor, mais une autre personne qui entre dans le cadre reste un humain : avec la sensibilité d'usine à 5, la caméra peut basculer sur elle. Reportage ou skate : vitesse 5 à 7, sensibilité 3 à 5.</div>
     <p class="src">Guide d'aide p. 157.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>AF ou MF à la demande</h3></summary><div class="body">
+    <p><b>AF pression/MF press.</b> (sur une touche) agit dans les deux sens, tant qu'on la tient :</p>
+    <ul>
+      <li><b>Caméra en MF</b> : touche tenue = autofocus. On lâche = retour en manuel, le point reste.</li>
+      <li><b>Caméra en AF</b> : touche tenue = manuel, le point est bloqué. On lâche = l'AF reprend. Utile quand quelque chose passe devant le sujet.</li>
+    </ul>
+    <p>Mode AF ou MF : <span class="path">Prise de vue › Mise au point › Fonctionnement mise au pt</span> (aussi en fonction attribuable, case User 4 d'usine).</p>
+    <p><b>AF ponctuel (AF-S)</b> : la caméra fait le point une fois, au moment de l'appui, puis ne bouge plus. Mi-course sur la touche de saisie d'usine.</p>
+    <p><b>Verrouillage de la mise au point</b> : fige le point à sa distance tant qu'on tient la touche. Ne suit pas un sujet qui avance ou recule.</p>
+    <div class="attn"><b>⚠ Point d'attention</b> · Méthode pour l'interview sur trépied : caméra en MF, un appui pour faire le point sur le visage, puis plus rien ne pompe.</div>
+    <p class="src">Guide d'aide p. 151, 159 et 160.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Suivre un sujet au toucher</h3></summary><div class="body">
+    <ul>
+      <li>En AF : toucher le sujet sur l'écran lance l'<b>AF de suivi en temps réel</b>.</li>
+      <li>En MF : possible si <span class="path">Prise de vue › Mise au point › Fonction tactile en MF › Suivi AF</span>.</li>
+      <li>Sans toucher l'écran : <span class="path">Fonction du multisélecteur › Pointeur</span>, puis joystick et appui.</li>
+    </ul>
+    <p><b>Arrêter le suivi</b> : touche d'arrêt en haut à gauche de l'écran, ou un appui sur la touche AF pression/MF press., ou tourner la bague de mise au point. Le suivi s'arrête aussi quand on change de mode AF/MF, de zone ou de reconnaissance du sujet.</p>
+    <p class="src">Guide d'aide p. 164 à 166.</p>
   </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
 </section>
 
@@ -436,6 +476,45 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
   </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
 </section>
 
+<!-- ===================== SON ===================== -->
+<section class="panel" id="p-son" data-t="Son" data-d="Écoute au casque, filtres, micro interne">
+  <a class="back" href="#">‹ Sommaire</a>
+  <div class="phead"><h2>Son</h2><p class="lead">Écoute au casque, filtres, micro interne.</p></div>
+
+  <details class="card"><summary><h3>Où régler le son</h3></summary><div class="body">
+    <ul>
+      <li><b>Écran [Audio] du menu simple</b> (appui court sur MENU) : niveaux d'entrée et réglages réunis sur un écran. Le plus pratique pour vérifier les niveaux.</li>
+      <li><b>Menu complet › Audio</b> : entrées, niveaux CH1 à CH4, filtres, sortie casque.</li>
+    </ul>
+    <p>Niveaux manuels : <span class="path">Audio › Entrée audio › Contrôle de niveau CH1 à CH4 › Manuel</span>, puis Niveau d'entrée CH1 à CH4.</p>
+    <p>Micro interne : avec CH1 et CH2 sur [Microphone interne], leur niveau se règle ensemble avec Niveau d'entrée CH1.</p>
+    <p>La fonction <b>Volume</b> règle le casque et le haut-parleur, pas le niveau d'enregistrement.</p>
+    <p class="src">Guide d'aide p. 190 et 192.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Écoute au casque</h3></summary><div class="body">
+    <p><span class="path">Audio › Sortie audio › Écouteurs direct/traitement</span></p>
+    <ul>
+      <li><b>En direct</b> (d'usine) : son sans délai, mais sans l'effet des filtres.</li>
+      <li><b>Traitement</b> : son tel qu'il est enregistré, filtres compris, synchronisé avec l'image.</li>
+    </ul>
+    <p><span class="path">Audio › Sortie audio › CH de contrôle</span> : choisit ce qu'on entend, sans rien changer à l'enregistrement. CH1/CH2 (d'usine), CH3/CH4, MIXAGE DE TOUT, ou un canal seul. Plusieurs canaux mélangés : le niveau de chacun baisse au casque pour éviter la saturation.</p>
+    <p class="src">Guide d'aide p. 140 et 324.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+
+  <details class="card"><summary><h3>Filtres de réduction de bruit</h3></summary><div class="body">
+    <p><span class="path">Audio › Entrée audio › Filtre CH1 à CH4</span></p>
+    <ul>
+      <li><b>Filtre de réduction de bruit</b> : ventilateur de la caméra et bruits de fond constants. Pas disponible avec un micro de griffe en transmission numérique.</li>
+      <li><b>Filtre coupe-vent</b> : basses fréquences (vent, climatisation, vibrations).</li>
+      <li><b>Réduc.BruitZoom(MIC INT)</b> : bruit d'un zoom motorisé, micro interne seulement.</li>
+    </ul>
+    <p>Selon le guide, ces filtres peuvent altérer la qualité du son, mettent un moment à agir, et le changement pendant une prise peut s'entendre. Écouter en mode Traitement pour juger l'effet.</p>
+    <div class="attn"><b>⚠ Point d'attention</b> · Un traitement enregistré ne s'enlève plus. Après essai : filtres coupés, nettoyage au montage dans DaVinci (Voice Isolation, débruitage Fairlight).</div>
+    <p class="src">Guide d'aide p. 191.</p>
+  </div><div class="acts"><button class="mini pdf" type="button">Imprimer en PDF</button></div></details>
+</section>
+
 <!-- ===================== 7. ALIMENTATION ET CONNEXIONS ===================== -->
 <section class="panel" id="p-alim" data-t="Alimentation et connexions" data-d="USB-C, batterie V-mount, Monitor &amp; Control">
   <a class="back" href="#">‹ Sommaire</a>
@@ -486,7 +565,10 @@ textarea.notes{width:100%;min-height:260px;padding:10px 12px;border:1px solid va
       <li>Alimentation USB : Auto</li>
       <li>Zone de mise au point : Spot flexible</li>
       <li>Balance des blancs : mesure AWB en mémoire W:A</li>
-      <li>Touche 6 : à changer (encore sur Enregistrement)</li>
+      <li>AF pression/MF press. sur une touche</li>
+      <li>Vitesse de transition AF sur une touche (prévu)</li>
+      <li>Loupe à garder ou non : à voir après quelques tournages</li>
+      <li>Filtres de réduction de bruit : coupés, nettoyage au montage</li>
     </ul>
   </div></details>
 
